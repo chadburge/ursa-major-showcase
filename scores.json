@@ -1,0 +1,486 @@
+{
+ "scores": [
+  {
+   "id": "mwxupqlp3boc3",
+   "s": "first",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 9429,
+   "c": 105221,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "blunt",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.35,
+      "l": 1,
+      "prop": "smoke",
+      "grain": "end",
+      "pc": 8.75,
+      "eps": 33,
+      "mat": "steel",
+      "rate": 1.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwxun25jihl68",
+   "s": "first",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 9233,
+   "c": 107457,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "blunt",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.35,
+      "l": 1.1,
+      "prop": "smoke",
+      "grain": "end",
+      "pc": 8.75,
+      "eps": 43,
+      "mat": "steel",
+      "rate": 1.5,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwxum13zwf3qs",
+   "s": "first",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 8824,
+   "c": 112441,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "blunt",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.4,
+      "l": 1.1,
+      "prop": "smoke",
+      "grain": "end",
+      "pc": 8.75,
+      "eps": 43,
+      "mat": "steel",
+      "rate": 1.5,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy19gmdxl5i2",
+   "s": "range",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 6734,
+   "c": 238156,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 11,
+    "stages": [
+     {
+      "d": 0.7,
+      "l": 4.1,
+      "prop": "smoke",
+      "grain": "star",
+      "pc": 8.5,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwz9ofa5r5m2e",
+   "s": "range",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 34,
+   "c": 695622,
+   "t": "2026-11-27",
+   "v": 3,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 32,
+    "stages": [
+     {
+      "prod": "lynx22",
+      "l": 7.5,
+      "grain": "tube",
+      "eps": 4,
+      "rate": 0.35000000000000003,
+      "mat": "carbon",
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy15c6gdvell",
+   "s": "range",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 10,
+   "c": 834502,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 34.7,
+    "stages": [
+     {
+      "d": 0.95,
+      "l": 10.4,
+      "prop": "smoke",
+      "grain": "star",
+      "pc": 6,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy13be8dl4lm",
+   "s": "range",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 8,
+   "c": 513603,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 35,
+    "stages": [
+     {
+      "d": 0.95,
+      "l": 3.9,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy22m2o1j9uc",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 8199,
+   "c": 175527,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.45,
+      "l": 3.9,
+      "prop": "smoke",
+      "grain": "star",
+      "pc": 3,
+      "eps": 7,
+      "mat": "steel",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy1wvgcm9lnm",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 8098,
+   "c": 177725,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.45,
+      "l": 3.7,
+      "prop": "smoke",
+      "grain": "star",
+      "pc": 3,
+      "eps": 7,
+      "mat": "carbon",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy1ufxftwnl7",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 7193,
+   "c": 200078,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.4,
+      "l": 5.8,
+      "prop": "smoke",
+      "grain": "star",
+      "pc": 2.5,
+      "eps": 7,
+      "mat": "carbon",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy1nq1to7dm8",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 891,
+   "c": 154283,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.6,
+      "l": 1.1,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy1svxcwe8ad",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 103,
+   "c": 271596,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.5,
+      "l": 5.1,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 2.5,
+      "eps": 17,
+      "mat": "carbon",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwy1brr23lor7",
+   "s": "sound",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 57,
+   "c": 219612,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "cone",
+    "steer": "fins",
+    "kick": 0,
+    "stages": [
+     {
+      "d": 0.6,
+      "l": 3.4,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 0.35,
+      "coast": 0,
+      "apo": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwxusodhx7s5x",
+   "s": "sso",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 879,
+   "c": 18384273,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "karman",
+    "steer": "tvc",
+    "kick": 0.5,
+    "stages": [
+     {
+      "d": 3,
+      "l": 11.6,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 10,
+      "eps": 30,
+      "mat": "titanium",
+      "rate": 1.35,
+      "coast": 0,
+      "apo": false
+     },
+     {
+      "d": 2.4,
+      "l": 12.8,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 30,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 5,
+      "apo": false
+     },
+     {
+      "d": 1.7,
+      "l": 6.8,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 30,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 5,
+      "apo": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "mwxuqti8liqy4",
+   "s": "sso",
+   "d": "cadet",
+   "i": "CDB",
+   "p": 117,
+   "c": 13050490,
+   "t": "2026-11-26",
+   "v": 2,
+   "g": {
+    "nose": "karman",
+    "steer": "tvc",
+    "kick": 35,
+    "stages": [
+     {
+      "d": 3,
+      "l": 11.6,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 10,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 0,
+      "apo": false
+     },
+     {
+      "d": 2.4,
+      "l": 9.2,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 30,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 5,
+      "apo": false
+     },
+     {
+      "d": 1.7,
+      "l": 6.8,
+      "prop": "htpb",
+      "grain": "star",
+      "pc": 6,
+      "eps": 30,
+      "mat": "steel",
+      "rate": 1,
+      "coast": 5,
+      "apo": true
+     }
+    ]
+   }
+  }
+ ],
+ "updated": "2026-11-27T10:40:17"
+}
