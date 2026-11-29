@@ -167,6 +167,8 @@ details.sub .mini { padding: .3rem 0 .4rem; }
 .tools .sep { width: 1px; align-self: stretch; background: var(--line2); margin: 0 .25rem; }
 .tools .lab { font: 500 .62rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mut); }
 #presets { display: flex; gap: .35rem; flex-wrap: wrap; }
+/* when the market buttons do not fit on one row they are set three to a row (45-propulsion.js adds the class), so the last one never sits alone */
+@media (min-width: 901px) { #presets.rows { display: grid; grid-template-columns: repeat(3, max-content); } }
 
 /* ---------- view buttons (zoom, turn, home): a column at the right, moved left when a side panel is open ---------- */
 .viewctl { position: absolute; right: var(--gap); top: var(--bar); display: grid; gap: .3rem; }
@@ -2352,10 +2354,15 @@ function markPreset(key, orbitKey) { const was = EX.preset; EX.preset = key || (
   if (!EX.preset && was && !EX.presetHold) renderMarket(CUSTOM); }
 // The row of market buttons in the tool row, each with the number of satellites it selects right now. The numbers
 // are found by applying each view's filters in turn to the whole catalog; the filters are reset again afterwards.
+/* fitPresets(): sets the market buttons three to a row when they do not fit on one (see #presets.rows in 01-style.css) */
+function fitPresets() { const el = $('#presets'); if (!el || !el.children.length) return; el.classList.remove('rows'); const top = el.children[0].offsetTop; if ([...el.children].some(c => c.offsetTop > top + 4)) el.classList.add('rows'); }
+window.addEventListener('resize', fitPresets);
+/* the row also narrows when the side panel opens beside it: watch the width of the toolbar it sits in */
+let presetsW = 0; if (window.ResizeObserver) window.addEventListener('load', () => { const el = $('#presets'), box = el && el.parentElement; if (box) new ResizeObserver(() => { if (box.clientWidth !== presetsW) { presetsW = box.clientWidth; fitPresets(); } }).observe(box); });
 function buildPresets() { const el = $('#presets'), now = Date.now(); el.innerHTML = '';
-  for (const p of MARKETS) { exResetFilters(); p.set(); let n = 0; for (const o of EX.objs) if (exMatches(o) && inOrbitAt(o, now)) n++; p.n = n;
+  for (const p of MARKETS.slice().sort((a, b) => (b.key === 'all') - (a.key === 'all'))) { exResetFilters(); p.set();   /* "Everything", the view the page opens on, leads the row */ let n = 0; for (const o of EX.objs) if (exMatches(o) && inOrbitAt(o, now)) n++; p.n = n;
     const b = document.createElement('button'); b.className = 'btn sm'; b.dataset.preset = p.key; b.innerHTML = `${esc(p.label)} <span class="count num">${fmtN(n)}</span>`; b.title = `${p.label}: ${fmtN(n)} in orbit now`; b.setAttribute('aria-pressed', 'false'); b.onclick = () => applyPreset(p.key); el.appendChild(b); }
-  exResetFilters(); }
+  exResetFilters(); fitPresets(); }
 
 /* ----- 4. the propulsion demand chart -----
    The whole catalog counted by orbit class: one row per class with its number, a bar on a common linear scale and
