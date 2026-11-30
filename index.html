@@ -23736,6 +23736,8 @@ const QUIZ = (() => {
                  redistribution requires my written permission (see LICENSE).
    ===================================================================================================================== */
 const ABOUT_BG = (() => {
+  /* DEF: the background shown until the visitor picks another: In orbit */
+  const DEF = 'space';
   const TAU = Math.PI * 2, LIST = [['studio', 'Studio'], ['space', 'In orbit'], ['game', 'Game table'], ['casino', 'Saloon table'], ['banker', "Banker's desk"], ['range', 'Desert dusk'], ['hangar', 'Hangar']];
   /* VIEWS: the photographs, by scene: the file (in img/scene/), then how it is shown. fy: which part of its height to
      keep when it is taller than the screen (0 the top, 1 the bottom). far: the share of the screen's height, from the
@@ -23942,9 +23944,9 @@ const ABOUT_BG = (() => {
      to fit. set(key): choose a scene. draw(dt, x, y): one frame; x and y are where the pointer is, from -1 to 1. */
   function make() { if (!B.c || !B.W) return; if (B.scene && B.scene.video) { try { B.scene.video.pause(); } catch (e) {} } const f = B.key === 'space' ? orbit : VIEWS[B.key] ? () => view(B.key) : MAKE[B.key]; try { B.scene = f ? f() : photo(B.key === 'hangar' ? 'img/scene/hangar.jpg' : 'img/scene/golden.jpg', B.key === 'hangar' ? 'rgba(6,7,10,.4)' : 'rgba(6,7,10,.3)'); } catch (e) { console.error(e); B.scene = null; } }
   function size(c, w, h, cx) { const q = Math.min(2, window.devicePixelRatio || 1), W = Math.max(2, Math.round(w * q)), H = Math.max(2, Math.round(h * q)); B.c = c; B.g = c.getContext('2d'); B.q = q; B.cx = cx * q; if (c.width === W && c.height === H && B.scene) return; c.width = B.W = W; c.height = B.H = H; B.k = H / 900; B.M = Math.round(48 * B.k); make(); }
-  function set(key) { B.key = LIST.some(l => l[0] === key) ? key : LIST[0][0]; make(); return B.key; }
+  function set(key) { B.key = LIST.some(l => l[0] === key) ? key : DEF; make(); return B.key; }
   function draw(dt, x, y) { if (!B.g || !B.scene) return; B.t += dt; const e = 1 - Math.exp(-dt * 3); B.px += ((x || 0) - B.px) * e; B.py += ((y || 0) - B.py) * e; const g = B.g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; try { B.scene.draw(g); } catch (err) { console.error(err); B.scene = null; } }
-  return { LIST, size, set, draw, B };
+  return { LIST, DEF, size, set, draw, B };
 })();
 
 /* ===== 78-about.js ===== */
@@ -24563,7 +24565,9 @@ const ABOUT = (() => {
   const FIT = { partner: 5, program: 5, eac: 4, evm: 5, lrp: 5, pricing: 5, systems: 4, team: 5, public: 4 }, FIT_MORE = [['Agentic AI', 5, 'Directing AI agents to build working software, models and analysis: this site was made that way.']];
   const fitRows = () => (((C.role || {}).areas) || []).filter(a => FIT[a[0]]).map(a => [a[1], FIT[a[0]], a[2]]).concat(FIT_MORE);
   function fitOpen(on) { const p = $('#abFit', S.root); if (!p) return; p.classList.toggle('shut', !on); $('#abFitB', S.root).setAttribute('aria-expanded', String(!!on)); store.set('ab.fit', on ? 1 : 0); }
-  function backdrop(k) { k = ABOUT_BG.set(k); const sel = $('#abBg', S.root); if (sel) sel.value = k; store.set('ab.bg', k); }
+  /* backdrop(k, keep): show a background. keep: the visitor picked it, so it is remembered (under 'ab.scene'); the
+     background shown on arrival is not stored, so that the default stays the default until somebody chooses. */
+  function backdrop(k, keep) { k = ABOUT_BG.set(k); const sel = $('#abBg', S.root); if (sel) sel.value = k; if (keep) store.set('ab.scene', k); }
   function build(root) { S.root = root; S.style = Math.max(0, STYLES.findIndex(s => s.k === 'ball')); S.at = S.pos = S.style;   // the section always opens on the Ballpark card; another style lasts until the page is reloaded
     root.innerHTML = `<div class="ab"><div class="ab-stage" id="abStage"><canvas class="ab-bgc" id="abBgC"></canvas><div class="ab-shadow" id="abShadow"></div><div class="ab-card" id="abCard"></div>
         <button class="ab-arrow l" id="abL" aria-label="The card before">&#8249;</button><button class="ab-arrow r" id="abR" aria-label="The next card">&#8250;</button><div class="ab-side" id="abSide"></div></div>
@@ -24586,7 +24590,7 @@ const ABOUT = (() => {
     const up = () => { const d = S.drag; if (!d) return; S.drag = null; if (d.moved < 6) { if (d.peer) go(d.peer.idx - S.at); else if (d.onCard) hold(!S.focus); else if (S.focus) hold(false); } else if (!S.focus) S.vy = clamp(d.vx, -9, 9); };
     st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
     st.addEventListener('wheel', (e) => { e.preventDefault(); S.user = clamp(S.user * Math.exp(-e.deltaY * 0.0012), 0.5, 1.5); }, { passive: false });
-    $('#abL', root).onclick = () => go(-1); $('#abR', root).onclick = () => go(1); $('#abSkillB', root).onclick = () => SKILLS_UI.open(true); $('#abWayB', root).onclick = () => ABOUT_MORE.way(); $('#abFeatB', root).onclick = () => ABOUT_MORE.features(); $('#abFitB', root).onclick = () => fitOpen($('#abFit', root).classList.contains('shut')); fitOpen(store.get('ab.fit', 1) !== 0); $('#abBg', root).onchange = (e) => backdrop(e.target.value); backdrop(store.get('ab.bg', BACKS[0][0])); $('#abFlipB', root).onclick = () => flip(1); $('#abSpinB', root).onclick = () => hold(false); $('#abResumeB', root).onclick = () => resume(true); $('#abWearB', root).onclick = () => { deal(); paint(); };
+    $('#abL', root).onclick = () => go(-1); $('#abR', root).onclick = () => go(1); $('#abSkillB', root).onclick = () => SKILLS_UI.open(true); $('#abWayB', root).onclick = () => ABOUT_MORE.way(); $('#abFeatB', root).onclick = () => ABOUT_MORE.features(); $('#abFitB', root).onclick = () => fitOpen($('#abFit', root).classList.contains('shut')); fitOpen(store.get('ab.fit', 1) !== 0); $('#abBg', root).onchange = (e) => backdrop(e.target.value, true); backdrop(store.get('ab.scene', ABOUT_BG.DEF)); $('#abFlipB', root).onclick = () => flip(1); $('#abSpinB', root).onclick = () => hold(false); $('#abResumeB', root).onclick = () => resume(true); $('#abWearB', root).onclick = () => { deal(); paint(); };
     for (const b of $$('.ab-style button', root)) b.onclick = () => pick(+b.dataset.i); size(); marks(); }
 
   APP.register('about', { label: 'About Me', title: 'Chad Burge, on a card', scroll: false, sheet: false, stage: false,
